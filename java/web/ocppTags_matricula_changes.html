@@ -1,0 +1,88 @@
+<!--
+  Fichero : src/main/resources/templates/data-man/ocppTags.html
+  Cambio  : añadir columna "Matrícula" en la tabla de usuarios
+            y campo de texto en los formularios de alta/edición
+
+  ══════════════════════════════════════════════════════════════
+  PARTE 1 — Tabla de listado de usuarios (th:fragment="ocppTagList")
+  ══════════════════════════════════════════════════════════════
+
+  En la fila de cabecera <tr> del listado, añadir ANTES de la columna "Note":
+
+    <th>Matrícula</th>   <!-- ── NUEVO ── -->
+
+  En la fila de datos, añadir en la misma posición:
+
+    <td th:text="${tag.matricula} ?: '-'"></td>   <!-- ── NUEVO ── -->
+
+
+  ══════════════════════════════════════════════════════════════
+  PARTE 2 — Formulario de ALTA de usuario (th:fragment="addOcppTag")
+  ══════════════════════════════════════════════════════════════
+
+  Añadir este bloque ANTES del campo "Note":
+
+    <div class="form-group">
+        <label for="matricula">Matrícula del vehículo</label>
+        <input type="text"
+               id="matricula"
+               name="matricula"
+               th:field="*{matricula}"
+               class="form-control"
+               maxlength="10"
+               placeholder="Ej: 1234ABC"
+               style="text-transform: uppercase;"
+               oninput="this.value = this.value.toUpperCase()" />
+        <small class="form-text text-muted">
+            Introduce la matrícula sin espacios ni guiones (ej: 1234ABC).
+            Déjalo vacío si este idTag no está vinculado a un vehículo concreto.
+        </small>
+        <span th:if="${#fields.hasErrors('matricula')}"
+              th:errors="*{matricula}"
+              class="text-danger small"></span>
+    </div>   <!-- ── NUEVO ── -->
+
+
+  ══════════════════════════════════════════════════════════════
+  PARTE 3 — Formulario de EDICIÓN de usuario (th:fragment="updateOcppTag")
+  ══════════════════════════════════════════════════════════════
+
+  Añadir el mismo bloque anterior en el formulario de edición,
+  también antes del campo "Note".
+
+  El valor se cargará automáticamente gracias a th:field="*{matricula}"
+  ya que el form bean OcppTagForm ya lleva el campo populado desde el
+  método getDetails() del repositorio.
+
+
+  ══════════════════════════════════════════════════════════════
+  PARTE 4 — Página de detalle del usuario (th:fragment="ocppTagDetails")
+  ══════════════════════════════════════════════════════════════
+
+  En la tabla de detalle de usuario, añadir una fila:
+
+    <tr>
+        <th>Matrícula</th>
+        <td th:text="${details.overview.matricula} ?: 'No asignada'"></td>
+    </tr>   <!-- ── NUEVO ── -->
+
+-->
+
+<!-- Ejemplo completo del campo en el formulario — puedes copiar directamente -->
+<div class="form-group" xmlns:th="http://www.thymeleaf.org">
+    <label for="matricula">Matrícula del vehículo</label>
+    <input type="text"
+           id="matricula"
+           name="matricula"
+           th:field="*{matricula}"
+           class="form-control"
+           maxlength="10"
+           placeholder="Ej: 1234ABC"
+           oninput="this.value = this.value.toUpperCase()" />
+    <small class="form-text text-muted">
+        Sin espacios ni guiones. Déjalo vacío si el idTag no está vinculado a un vehículo.
+    </small>
+    <span th:if="${#fields.hasErrors('matricula')}"
+          th:errors="*{matricula}"
+          class="text-danger small"></span>
+</div>
